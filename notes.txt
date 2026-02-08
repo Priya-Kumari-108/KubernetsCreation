@@ -1,0 +1,97 @@
+K8s - container orchestration tool features:
+
+-Deployment
+-Management
+-Scale
+-Update
+-Rollback
+-Health
+-Logs
+-Port Forward
+-Proxy
+-Label
+-Apply
+-Secure
+-Load Balencer
+ 
+K8s Components 
+
+-Nodes = VM Physical Machine
+-Pod = container
+-Deployment = Pod template
+-StatefulSet = Pod template
+-Servides = Load Balencer
+-Ingress = Routing
+-ConfigMap = Configuration 
+-Secret = Secret
+-PersistentVolume = Storage
+-PersistentVolumeClaim = Storage
+
+-Replcation Controller = Deployment
+-StorageClasses
+-Daemoset
+-job
+-ms
+-crd
+
+
+K8a Architecture 
+
+-Master Node 
+    -API Server
+    -Schueduler
+    -Controller Manager
+    -etcd
+    
+
+
+-Work Node
+    -Kubelet
+    -Kube-Proxy
+    -container Runtime    
+
+Minikube:
+
+-Minikube is a tool that make it easy to run kubernets locally.
+-Kind is like minikube ,two less feature ,it does not support ingress and Dashboard
+
+
+Kubectl:
+
+
+-kubectl is a command line tool for controlling kubernets cluster
+-kubens
+-Kubectx
+
+
+Starting Minikube:
+
+-minikube start
+
+Dashboard
+
+Configuration templates:
+
+Kubectl Cheat Sheet:
+
+- https://kubernetes.io/docs/reference/kubectl/cheatsheet/
+
+Kubectl commands:
+
+
+#get all resources, describe
+
+- kubectl get Nodes
+- kubectl get pods
+- kubectl get deployments
+- kubectl get services
+
+
+pods = po
+deployments = deploy
+configmaps  = cm
+services = svc
+namespaces = ns
+secrets = secrets
+persistentvolumes = pv
+persistentvolumeclaims = pvc

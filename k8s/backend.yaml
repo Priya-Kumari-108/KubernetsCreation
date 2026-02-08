@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: priya-backend
+spec:
+  selector:
+    matchLabels:
+      app: priya-backend
+  template:
+    metadata:
+      labels:
+        app: priya-backend
+    spec:
+      containers:
+      - name: priya-backend
+        image: docker.io/priyakumari108/kubernet-backend:v3
+        resources:
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
+          requests:
+            memory: "64Mi"
+            cpu: "250m"
+        ports:
+        - containerPort: 5000
+        env:
+        - name: DATABASE_URL
+          value: mongodb://mongo:27017/priya
+        
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: priya-backend
+spec:
+  selector:
+    app: priya-backend
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 5000

@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: priya-frontend
+spec:
+  selector:
+    matchLabels:
+      app: priya-frontend
+  template:
+    metadata:
+      labels:
+        app: priya-frontend
+    spec:
+      containers:
+      - name: priya-frontend
+        image: docker.io/priyakumari108/kubernet-frontend:v1
+        resources:
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
+          requests:
+            memory: "64Mi"
+            cpu: "250m"
+        ports:
+        - containerPort: 3000
+        env:
+        - name: REACT_APP_BACKEND_URL
+          value: http://priya-backend:80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: priya-frontend
+spec:
+  selector:
+    app: priya-frontend
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 3000
